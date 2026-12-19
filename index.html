@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knowledge Vault</title>
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <div id="boot" class="boot" role="status" aria-live="polite">
+    <span class="spinner" aria-hidden="true"></span>
+    <p>Opening the vault</p>
+  </div>
+  <header class="top">
+    <div>
+      <p class="eyebrow">This computer only</p>
+      <h1>Knowledge Vault</h1>
+    </div>
+    <div id="services" class="services"></div>
+  </header>
+  <div id="activity" class="activity" hidden></div>
+  <div class="layout">
+    <nav id="nav" aria-label="Vault sections">
+      <button type="button" data-view="home" class="active">Home</button>
+      <button type="button" data-view="chat">Assistant</button>
+      <button type="button" data-view="library">Library</button>
+      <button type="button" data-view="wikipedia">Wikipedia</button>
+      <button type="button" data-view="files">Files</button>
+      <button type="button" data-view="system">System</button>
+    </nav>
+    <main>
+      <section id="view-home">
+        <p class="lead">Search the books on this computer, or ask a local model. Nothing on this page is loaded from the internet.</p>
+        <form id="home-search" class="search-row">
+          <input id="home-q" type="search" placeholder="Search the local library" autocomplete="off">
+          <button type="submit" id="home-go">Search</button>
+        </form>
+        <div id="home-results" class="results"></div>
+        <h2 class="section-label">Browse by subject</h2>
+        <div id="categories" class="categories"></div>
+        <div class="split-links">
+          <a id="open-kiwix" href="http://127.0.0.1:8081/" target="_blank" rel="noreferrer">Open Kiwix</a>
+          <button type="button" id="goto-chat">Ask the local assistant</button>
+        </div>
+      </section>
+
+      <section id="view-chat" hidden>
+        <div class="chat-layout">
+          <aside class="history-pane">
+            <div class="row-between">
+              <h2>History</h2>
+              <button type="button" id="delete-all-chats" class="quiet">Delete all</button>
+            </div>
+            <div id="history"></div>
+          </aside>
+          <div class="chat-main">
+            <div class="chat-controls">
+              <label>Model <select id="model"></select></label>
+              <label class="check"><input id="knowledge" type="checkbox"> Use local sources</label>
+              <label class="check"><input id="compare-on" type="checkbox"> Compare</label>
+              <label>Second model <select id="compare-model"></select></label>
+            </div>
+            <p class="note">Medical, food, electrical, and structural answers can be wrong. Read the cited original. Recent turns only are sent to the model.</p>
+            <div id="transcript" class="transcript" aria-live="polite"></div>
+            <form id="chat-form">
+              <textarea id="chat-input" rows="3" placeholder="Ask a question. Enter sends, Shift+Enter adds a line."></textarea>
+              <div class="row-between">
+                <label class="quiet">Image <input id="chat-image" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+                <div class="send-row">
+                  <button type="button" id="chat-stop" class="quiet" hidden>Stop</button>
+                  <button type="submit" id="chat-send">Send</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-library" hidden>
+        <div class="search-row">
+          <input id="lib-q" type="search" placeholder="Full-text search">
+          <select id="lib-cat">
+            <option value="">All categories</option>
+          </select>
+          <button type="button" id="lib-go">Search</button>
+        </div>
+        <div id="lib-results" class="results"></div>
+        <article id="reader" class="reader" hidden></article>
+      </section>
+
+      <section id="view-wikipedia" hidden>
+        <form id="wiki-form" class="search-row">
+          <input id="wiki-q" type="search" placeholder="Search local Wikipedia and other ZIM archives">
+          <button type="submit" id="wiki-go">Search</button>
+        </form>
+        <div id="wiki-results" class="results"></div>
+        <div id="wiki-frame-wrap" hidden>
+          <div class="row-between">
+            <h2 id="wiki-title">Article</h2>
+            <button type="button" id="wiki-ask">Ask about this article</button>
+          </div>
+          <iframe id="wiki-frame" title="Local archive article"></iframe>
+        </div>
+      </section>
+
+      <section id="view-files" hidden>
+        <form id="upload-form" class="search-row">
+          <input id="upload-file" type="file" accept=".pdf,.epub,.html,.htm,.txt,.md,.png,.jpg,.jpeg,.gif,.webp">
+          <button type="submit" id="upload-go">Store on this computer</button>
+        </form>
+        <p class="note">Files stay in the vault. Limit 80 MB. HTML is shown as text, not executed.</p>
+        <div id="upload-list" class="results"></div>
+      </section>
+
+      <section id="view-system" hidden>
+        <div id="system-summary"></div>
+        <div class="row-between">
+          <h2>Downloads</h2>
+          <div class="send-row">
+            <button type="button" id="pause-dl">Pause queue</button>
+            <button type="button" id="reindex">Index library</button>
+            <button type="button" id="embed">Build semantic index</button>
+          </div>
+        </div>
+        <div id="download-table"></div>
+        <h2>Portable export</h2>
+        <p class="note">Preview counts real files only. Copy starts after you confirm. Drives are never formatted.</p>
+        <div class="search-row">
+          <select id="pack-profile">
+            <option value="minimal">Minimal, 5 GB cap</option>
+            <option value="standard">Standard, 25 GB cap</option>
+            <option value="expanded">Expanded, 100 GB cap</option>
+          </select>
+          <input id="pack-dest" type="text" placeholder="Destination folder, outside the vault">
+          <button type="button" id="pack-preview">Preview</button>
+          <button type="button" id="pack-export">Copy</button>
+        </div>
+        <pre id="pack-out" class="mono"></pre>
+      </section>
+    </main>
+  </div>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

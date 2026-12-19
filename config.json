@@ -1,0 +1,65 @@
+{
+  "vault_root": "E:\\KnowledgeVault",
+  "source_root": "C:\\Users\\micha\\OneDrive\\Desktop\\Local AI - In Case of Emergency",
+  "language": "en-US",
+  "region": "US-GA",
+  "region_note": "Georgia and the southeastern United States",
+  "bind": "127.0.0.1",
+  "budget_gb": 155,
+  "min_free_gb": 45,
+  "ports": {
+    "app": 8765,
+    "ollama": 11434,
+    "kiwix": 8081,
+    "llama": 8089
+  },
+  "context_tokens": 4096,
+  "hardware": {
+    "os": "Windows 11 Home 10.0.26300 64-bit",
+    "cpu": "Intel Core Ultra 7 265K (20 cores)",
+    "ram_bytes": 68048658432,
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "vram_mib": 16311,
+    "nvidia_driver": "621.47",
+    "compute_capability": "12.0",
+    "python": "C:\\Users\\micha\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "selected_disk": "E:",
+    "disk_note": "C: is the system volume and is already under the 15% free reserve (about 195 GB free of 3.7 TB). D: has about 62 GB free. E: has about 207 GB free and is the vault disk. Large files stay off C: and out of OneDrive."
+  },
+  "wikipedia_policy": "English Wikipedia all-maxi is about 127 GB (wikipedia_en_all_maxi_2026-08). It does not fit beside five desktop model families, a practical library, and a 45 GB free-space reserve. The downloader selects the largest official variant that fits at acquisition time, in this order: all-maxi, all-nopic, top-maxi. WikiMed and a small top-100 archive are requested separately.",
+  "models": {
+    "first": "qwen3.5:9b",
+    "embedding": "qwen3-embedding:0.6b",
+    "chat": [
+      "qwen3.5:9b",
+      "llama3.1:8b",
+      "mistral-nemo:12b",
+      "gemma4:12b",
+      "gpt-oss:20b"
+    ],
+    "estimates_gb": {
+      "qwen3.5:9b": 8,
+      "llama3.1:8b": 6,
+      "mistral-nemo:12b": 8,
+      "gemma4:12b": 9,
+      "gpt-oss:20b": 16,
+      "qwen3-embedding:0.6b": 1
+    },
+    "fallbacks": {
+      "qwen3.5:9b": ["qwen3.5:4b", "qwen3.5:2b"],
+      "llama3.1:8b": ["llama3.2:3b"],
+      "mistral-nemo:12b": [],
+      "gemma4:12b": ["gemma3:4b", "gemma3:1b"],
+      "gpt-oss:20b": [],
+      "qwen3-embedding:0.6b": ["nomic-embed-text"]
+    },
+    "vision_families": ["gemma4", "qwen3.5", "gemma3"]
+  },
+  "ollama": {
+    "host": "127.0.0.1:11434",
+    "models_path": "E:\\KnowledgeVault\\models",
+    "no_cloud": true,
+    "installer": "https://github.com/ollama/ollama/releases/download/v0.40.22/OllamaSetup.exe",
+    "version": "0.40.22"
+  }
+}
